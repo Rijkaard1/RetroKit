@@ -46,7 +46,7 @@ box(s, 0.55, 1.5, 5.1, 5.1, fill=GOLD, line=None, shape=MSO_SHAPE.OVAL, opacity=
 pic(s, 'j_arsenal2.png', 0.5, 2.6, h=2.9, rot=-9, name='Jersey Arsenal')
 pic(s, 'j_manutd.png', 3.4, 2.5, h=3.0, rot=9, name='Jersey Man Utd')
 pic(s, 'j_realmadrid2.png', 1.35, 1.75, h=3.9, name='Jersey Real Madrid')
-tx(s, 0.5, 6.4, 5.2, 0.4, '2026/27 SEASON KITS  ·  WORLD CUP LEGENDS', size=12, color=GOLDB, bold=True, align='c')
+tx(s, 0.5, 6.4, 5.2, 0.4, '2026/27 SEASON KITS  ·  WORLD CUP & UCL LEGENDS', size=12, color=GOLDB, bold=True, align='c')
 pic(s, 'logo_dark.png', 6.85, 0.65, w=3.9, name='Logo')
 tx(s, 6.85, 2.25, 6, 0.3, 'DIGITAL BUSINESS PROJECT', size=15, color=GOLD, bold=True)
 tx(s, 6.85, 2.65, 6.0, 1.9, 'Designing a Profitable and Feasible E-Business', size=40, font=HEAD, line=0.95, name='Title')
@@ -73,7 +73,7 @@ def art3(s):
     pic(s, 'j_mancity.png', 0.5, 4.4, h=2.1, rot=-7); pic(s, 'j_chelsea.png', 2.0, 4.5, h=2.1, rot=7)
 
 
-s = slide(3, '02', 'Business Concept: RetroKit', 'An online football jersey brand — this season’s kits plus legendary World Cup shirts — for fans across Thailand.', art=art3)
+s = slide(3, '02', 'Business Concept: RetroKit', 'An online football jersey brand — this season’s kits plus legendary World Cup and Champions League shirts — for fans across Thailand.', art=art3)
 card(s, X0, 0.55, W, 3.05)
 box(s, X0 + 0.3, 0.82, 0.2, 0.2, fill=RED, line=None, shape=MSO_SHAPE.OVAL)
 tx(s, X0 + 0.65, 0.72, 4, 0.4, 'The problem', size=22, font=HEAD)
@@ -83,7 +83,7 @@ tx(s, X0 + 0.3, 1.3, W - 0.6, 2.3, ['Football fans want authentic-feeling kits o
 card(s, X0, 3.8, W, 3.05, fill=SURF2, line=GOLD)
 box(s, X0 + 0.3, 4.07, 0.2, 0.2, fill=GOLD, line=None, shape=MSO_SHAPE.OVAL)
 tx(s, X0 + 0.65, 3.97, 4, 0.4, 'The solution', size=22, font=HEAD)
-tx(s, X0 + 0.3, 4.55, W - 0.6, 2.3, ['2026/27 club kits from 18 clubs, plus four limited World Cup special kits.',
+tx(s, X0 + 0.3, 4.55, W - 0.6, 2.3, ['2026/27 club kits from 18 clubs, plus six limited special kits of World Cup and Champions League legends.',
    'Optional name and number printing on any season kit.',
    'Digital ordering through a mobile-friendly website and LINE, with card, PromptPay and bank transfer.',
    'Size guide (S–XXL), 7-day exchanges and a free member card for buyer confidence.'], size=15.5, color=CREAM, after=8, bullets=True, line=1.03)
@@ -149,7 +149,7 @@ s = slide(7, '06', 'Products & Pricing', 'Pricing balances affordability, percei
 table(s, X0, 0.55, [3.15, 1.9, 1.75, 1.75], [['Product / plan', 'Customer price', 'Variable cost', 'Contribution'],
     ['Season kit (avg, S–XXL)', fm(PRICE), fm(VAR), fm(CM)],
     ['Name & number print', '+฿150', '฿60', '฿90'],
-    ['Special Limited Kit (pre-order)', '฿4,900 avg', '฿2,600', '฿2,300'],
+    ['Special Limited Kit (pre-order)', '฿4,950 avg', '฿2,600', '฿2,350'],
     ['Member price (10% off)', '฿1,305', fm(VAR), '฿655']], 0.62, size=13.5)
 cards7 = [('Pricing strategy', 'Season kits ฿1,350–1,550; specials ฿4,700–5,200. Protect margin with print add-ons.'),
           ('Promotions', 'Free member card (10% off), free delivery above 3,000 baht, one free print per quarter.'),
@@ -355,8 +355,10 @@ tx(s, 0.7, 2.35, 6.2, 1.9, 'A good e-business is not simply creative.', size=44,
 tx(s, 0.7, 4.2, 5.9, 1.0, 'It is wanted by customers, feasible to operate, financially viable, and sustainable over time.', size=19, color=DIM, line=1.05)
 tx(s, 0.7, 5.5, 6, 0.9, 'Thank you', size=54, font=HEAD, color=GOLD)
 tx(s, 0.7, 6.4, 6, 0.4, 'Questions & discussion', size=17, color=CREAM)
-for i, (f, x, y, hgt, rot) in enumerate([('s_forlan.png', 7.75, 0.9, 2.6, -5), ('s_klose.png', 10.5, 1.1, 2.4, 5), ('s_mbappe.png', 7.9, 3.9, 2.6, 4), ('s_ronaldo.png', 10.6, 4.1, 2.4, -4)]):
-    pic(s, f, x, y, h=hgt, rot=rot, name=f'Special kit {i+1}')
+specials = [('s_forlan.png', 7.45, 0.9, -5), ('s_klose.png', 9.35, 1.1, 5), ('s_mbappe.png', 11.2, 0.9, -4),
+            ('s_ronaldo.png', 7.45, 3.9, 4), ('s_cr7.png', 9.35, 3.8, -5), ('s_messi.png', 11.2, 3.9, 5)]
+for i, (f, x, y, rot) in enumerate(specials):
+    pic(s, f, x, y, w=1.85, rot=rot, name=f'Special kit {i+1}')
 
 prs.save(OUT)
 print('saved', os.path.abspath(OUT))
