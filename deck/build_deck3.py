@@ -13,7 +13,7 @@ def slide(n, num, title, lead, art=None, footer=FOOT):
     tx(s, 0.45, 0.3, 3.2, 1.0, num, size=60, font=HEAD, color=GOLD, name='Number')
     tx(s, 0.45, 1.3, 3.2, 1.7, title, size=30, font=HEAD, color=CREAM, line=0.95, name='Title')
     tx(s, 0.45, 3.0, 3.2, 1.4, lead, size=14, color=DIM, line=1.05, name='Lead')
-    if art: art(s)
+    # jerseys only on first and last slide (art ignored)
     pic(s, 'logo_dark_compact.png', 0.45, 6.82, w=1.6, name='Logo')
     tx(s, X0, 7.08, 7.0, 0.25, footer, size=10, color=MUTED, name='Footer')
     tx(s, 11.95, 7.08, 1.0, 0.25, f'{n:02d} / {TOTAL}', size=10, color=MUTED, align='r', name='Page')
