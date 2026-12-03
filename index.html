@@ -843,6 +843,12 @@ html:not(.intro-done) .hero-visual,html:not(.intro-done) .stat{animation-play-st
 .jersey-card:nth-child(2n) .art::after{animation-delay:-1.1s;}
 .jersey-card:nth-child(3n) .art::after{animation-delay:-2.2s;}
 .special-card .art.combo::after{display:block;z-index:6;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);}
+
+/* player name: vertical on the left edge, always above player + jersey */
+.art.combo .surname,.art.combo.no-player .surname{position:absolute;left:12px;right:auto;top:62px;bottom:auto;width:auto;z-index:6;
+  writing-mode:vertical-rl;transform:rotate(180deg);text-align:left;white-space:nowrap;
+  font-size:clamp(38px,4.4vw,58px);letter-spacing:.1em;line-height:1;
+  color:#fff;-webkit-text-stroke:0;text-shadow:0 0 16px var(--t1),0 0 4px var(--t1),0 2px 0 rgba(0,0,0,.45);pointer-events:none;}
 </style>
 </head>
 <body>
@@ -1371,10 +1377,10 @@ function kitType(kit){ return /third/i.test(kit)?'Third':/away/i.test(kit)?'Away
 const PRINT_FEE = 150;
 // Player photos live in the "players" folder (forlan / klose / mbappe / ronaldo .jpg)
 const SPECIAL_META = {
-  forlan2010:{num:'10',stat:'5 goals \u00b7 Golden Ball',cap:'2010 World Cup \u00b7 Semi-final run',t1:'#4FB0E8',t2:'#0B2A52'},
-  klose2006:{num:'11',stat:'5 goals \u00b7 Top scorer',cap:'2006 World Cup \u00b7 Host nation',t1:'#E8232A',t2:'#1A1414'},
-  mbappe2022:{num:'10',stat:'8 goals \u00b7 Golden Boot',cap:'2022 World Cup \u00b7 Final hat-trick',t1:'#3E63D8',t2:'#0A1236'},
-  ronaldo2002:{num:'9',stat:'8 goals \u00b7 Golden Boot',cap:'2002 World Cup \u00b7 Champions',t1:'#F5D000',t2:'#075B2E'}
+  forlan2010:{label:'FORLÁN',num:'10',stat:'5 goals \u00b7 Golden Ball',cap:'2010 World Cup \u00b7 Semi-final run',t1:'#4FB0E8',t2:'#0B2A52'},
+  klose2006:{label:'KLOSE',num:'11',stat:'5 goals \u00b7 Top scorer',cap:'2006 World Cup \u00b7 Host nation',t1:'#E8232A',t2:'#1A1414'},
+  mbappe2022:{label:'MBAPPÉ',num:'10',stat:'8 goals \u00b7 Golden Boot',cap:'2022 World Cup \u00b7 Final hat-trick',t1:'#3E63D8',t2:'#0A1236'},
+  ronaldo2002:{label:'RONALDO',num:'9',stat:'8 goals \u00b7 Golden Boot',cap:'2002 World Cup \u00b7 Champions',t1:'#F5D000',t2:'#075B2E'}
 };
 const PLAYER_FILE = { forlan2010:'forlan', klose2006:'klose', mbappe2022:'mbappe', ronaldo2002:'ronaldo' };
 window.__pf = function(img){
@@ -1388,7 +1394,7 @@ function specialArt(item, extra){
   const meta = SPECIAL_META[item.id] || {num:'',stat:'',cap:'',t1:'#E0AE2F',t2:'#1A1204'};
   return `<div class="art combo" style="--t1:${meta.t1};--t2:${meta.t2}">${extra||''}
       <span class="spot" aria-hidden="true"></span>
-      <span class="surname" aria-hidden="true">${surname}</span>
+      <span class="surname">${meta.label || surname}</span>
       <span class="bignum" aria-hidden="true">${meta.num}</span>
       <span class="stat-badge">${meta.stat}</span>
       ${base ? `<img class="player" data-base="${base}" data-exts="jpg,webp,jpeg" src="players/${base}.png" alt="${item.name}" loading="lazy" onerror="window.__pf(this)">` : ''}
