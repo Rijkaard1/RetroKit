@@ -58,8 +58,8 @@ Deck numbers (match the website's break-even tracker): price ฿1,450 · variabl
 |---|---|
 | Review the made-up values for special kits (prices, descriptions, stats) and the deck's cost breakdowns before presenting | ⬜ |
 | Add speaker notes to the deck | ⬜ |
-| Add the logo to the intro animation's final frame | ⬜ |
-| Mobile check of the special-kit cards (2 new kits) | ⬜ |
+| Add the logo to the intro animation's final frame | ✅ (done locally, not yet pushed) |
+| Mobile check of the special-kit cards (2 new kits) | ✅ (375px: no overflow, labels inside art) |
 
 ---
 

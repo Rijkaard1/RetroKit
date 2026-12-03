@@ -841,6 +841,8 @@ html.intro-done #intro{display:none;}
   font-family:var(--cond);letter-spacing:.12em;text-transform:uppercase;font-size:14px;padding:8px 18px;border-radius:999px;transition:all .2s;}
 .in-skip:hover{border-color:var(--gold);color:var(--gold-bright);}
 #intro.exit .in-skip{opacity:0;}
+.in-mark{width:min(240px,55vw);height:auto;margin-top:26px;opacity:0;transform:translateY(10px) scale(.94);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1);}
+.in-mark.show{opacity:1;transform:none;}
 /* hero + stats wait for the intro to finish */
 html:not(.intro-done) .hero h1 .line > span,html:not(.intro-done) .hero .sub,html:not(.intro-done) .hero-ctas,
 html:not(.intro-done) .hero-visual,html:not(.intro-done) .stat{animation-play-state:paused;}
@@ -886,6 +888,7 @@ html:not(.intro-done) .hero-visual,html:not(.intro-done) .stat{animation-play-st
     <p class="in-tag">2026/27 &middot; Football Kits &middot; Retro Legends</p>
     <div class="in-count"><span id="inNum">0</span><small>%</small></div>
     <div class="in-bar"><i id="inBar"></i></div>
+    <img class="in-mark" id="inMark" alt="" width="240">
   </div>
   <button class="in-skip" id="inSkip" type="button">Skip intro &rarr;</button>
 </div>
@@ -2016,6 +2019,8 @@ document.getElementById('trackOrderBtn').addEventListener('click', () => {
   const root = document.documentElement, el = document.getElementById('intro');
   if(!el || root.classList.contains('intro-done')){ root.classList.add('intro-done'); window.dispatchEvent(new Event('introdone')); return; }
   const num = document.getElementById('inNum'), bar = document.getElementById('inBar');
+  const mark = document.getElementById('inMark'), navLogo = document.querySelector('.nav .logo img');
+  if(mark && navLogo) mark.src = navLogo.src; else if(mark) mark.remove();
   let finished = false, t0 = performance.now(), DUR = 2300, skipTo = null;
   function done(){
     if(finished) return; finished = true;
@@ -2028,7 +2033,7 @@ document.getElementById('trackOrderBtn').addEventListener('click', () => {
     if(skipTo !== null) p = Math.max(p, skipTo);
     const e = 1 - Math.pow(1 - p, 2.2);
     num.textContent = Math.round(e * 100); bar.style.width = (e * 100) + '%';
-    if(p >= 1){ setTimeout(done, 350); return; }
+    if(p >= 1){ if(mark) mark.classList.add('show'); setTimeout(done, 750); return; }
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
